@@ -118,7 +118,9 @@ impl RepoAdd {
         let base = std::env::var("XDG_STATE_HOME")
             .map(PathBuf::from)
             .unwrap_or_else(|_| {
-                let mut p = std::env::var("HOME").map(PathBuf::from).unwrap_or_else(|_| PathBuf::from("/tmp"));
+                let mut p = std::env::var("HOME")
+                    .map(PathBuf::from)
+                    .unwrap_or_else(|_| PathBuf::from("/tmp"));
                 p.push(".local/state");
                 p
             });
@@ -135,13 +137,18 @@ impl RepoAdd {
 
     pub fn load_from(path: &PathBuf) -> Result<Self, String> {
         let txt = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-        let repos: BTreeMap<String, Repository> = serde_json::from_str(&txt).map_err(|e| e.to_string())?;
-        Ok(Self { repositories: repos })
+        let repos: BTreeMap<String, Repository> =
+            serde_json::from_str(&txt).map_err(|e| e.to_string())?;
+        Ok(Self {
+            repositories: repos,
+        })
     }
 }
 
 impl Default for RepoAdd {
-    fn default() -> Self { Self::new() }
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 #[cfg(test)]

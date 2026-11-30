@@ -67,7 +67,13 @@ fn main() {
             }
             "list" => {
                 for r in mgr.list_repositories() {
-                    println!("{} — {} — {:?} — {} servers", r.id, r.name, r.sig_level, r.servers.len());
+                    println!(
+                        "{} — {} — {:?} — {} servers",
+                        r.id,
+                        r.name,
+                        r.sig_level,
+                        r.servers.len()
+                    );
                 }
                 println!("count: {}", mgr.repository_count());
             }
