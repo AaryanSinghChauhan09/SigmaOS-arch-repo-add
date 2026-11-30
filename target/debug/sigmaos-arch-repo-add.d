@@ -1,0 +1,1 @@
+/home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-repo-add/target/debug/sigmaos-arch-repo-add: /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-repo-add/src/lib.rs /home/aaryansinghchauhan/sigmaos-work/SigmaOS-arch-repo-add/src/main.rs
