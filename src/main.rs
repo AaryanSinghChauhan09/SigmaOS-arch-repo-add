@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS Arch Repo Add CLI
+//! SigmaOS Repo Conf CLI
 
-use arch_repo_add::{RepoAdd, Repository, SigLevel};
+use repo_conf::{RepoAdd, Repository, SigLevel};
 use std::path::PathBuf;
 use std::process::exit;
 
@@ -24,7 +24,7 @@ fn save(m: &RepoAdd) -> Result<(), String> {
 }
 
 fn usage() -> ! {
-    eprintln!("usage: sigmaos-arch-repo-add <command> [args]");
+    eprintln!("usage: sigmaos-repo-conf <command> [args]");
     eprintln!("commands:");
     eprintln!("  add <id> <name> <server>...   Add repository");
     eprintln!("  remove <id>                  Remove repository");
@@ -44,7 +44,7 @@ fn main() {
         match args[0].as_str() {
             "add" => {
                 if args.len() < 4 {
-                    return Err("usage: sigmaos-arch-repo-add add <id> <name> <server>...".into());
+                    return Err("usage: sigmaos-repo-conf add <id> <name> <server>...".into());
                 }
                 let repo = Repository {
                     id: args[1].clone(),
@@ -59,7 +59,7 @@ fn main() {
             }
             "remove" => {
                 if args.len() != 2 {
-                    return Err("usage: sigmaos-arch-repo-add remove <id>".into());
+                    return Err("usage: sigmaos-repo-conf remove <id>".into());
                 }
                 mgr.remove_repository(&args[1]).map_err(|e| e.to_string())?;
                 save(&mgr)?;
@@ -90,7 +90,7 @@ fn main() {
     match result {
         Ok(()) => {}
         Err(e) => {
-            eprintln!("sigmaos-arch-repo-add: {e}");
+            eprintln!("sigmaos-repo-conf: {e}");
             if e.starts_with("unknown command") {
                 usage();
             }

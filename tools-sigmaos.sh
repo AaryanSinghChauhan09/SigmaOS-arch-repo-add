@@ -1,5 +1,5 @@
 #!/bin/bash
-# tools-sigmaos.sh - SigmaOS interconnect script for SigmaOS-arch-repo-add
+# tools-sigmaos.sh - SigmaOS interconnect script for SigmaOS-repo-conf
 
 set -euo pipefail
 

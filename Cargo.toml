@@ -1,18 +1,18 @@
 [package]
-name = "SigmaOS-arch-repo-add"
+name = "SigmaOS-repo-conf"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS arch-repo-add component - Add Arch Linux repositories"
+description = "SigmaOS repo-conf component - Add SigmaOS repositories"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 
 [lib]
-name = "arch_repo_add"
+name = "repo_conf"
 path = "src/lib.rs"
 
 [[bin]]
-name = "sigmaos-arch-repo-add"
+name = "sigmaos-repo-conf"
 path = "src/main.rs"

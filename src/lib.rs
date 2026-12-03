@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-//! SigmaOS-arch-repo-add: Add Arch Linux repositories to pacman.conf
+//! SigmaOS-repo-conf: Add SigmaOS repositories to pacman.conf
 //!
-//! Repository management for Arch Linux package sources.
+//! Repository management for SigmaOS package sources.
 
 #![forbid(unsafe_code)]
 
@@ -124,7 +124,7 @@ impl RepoAdd {
                 p.push(".local/state");
                 p
             });
-        base.join("sigmaos/arch-repo-add.json")
+        base.join("sigmaos/repo-conf.json")
     }
 
     pub fn save_to(&self, path: &PathBuf) -> Result<(), String> {
@@ -179,7 +179,7 @@ mod tests {
         let repo = Repository {
             id: "core".into(),
             name: "core".into(),
-            servers: vec!["https://archlinux.org/$repo/os/$arch".into()],
+            servers: vec!["https://mirror.sigmaos.org/$repo/os/$sigmaos".into()],
             sig_level: SigLevel::Required,
             enabled: true,
         };
@@ -193,7 +193,7 @@ mod tests {
         let repo = Repository {
             id: "r1".into(),
             name: "".into(),
-            servers: vec!["https://archlinux.org/$repo/os/$arch".into()],
+            servers: vec!["https://mirror.sigmaos.org/$repo/os/$sigmaos".into()],
             sig_level: SigLevel::Required,
             enabled: true,
         };
@@ -206,14 +206,14 @@ mod tests {
         let repo = Repository {
             id: "core".into(),
             name: "core".into(),
-            servers: vec!["https://archlinux.org/$repo/os/$arch".into()],
+            servers: vec!["https://mirror.sigmaos.org/$repo/os/$sigmaos".into()],
             sig_level: SigLevel::Required,
             enabled: true,
         };
         m.add_repository(repo).unwrap();
         let conf = m.render_pacman_conf();
         assert!(conf.contains("[core]"));
-        assert!(conf.contains("Server = https://archlinux.org/$repo/os/$arch"));
+        assert!(conf.contains("Server = https://mirror.sigmaos.org/$repo/os/$sigmaos"));
     }
 
     #[test]
@@ -222,12 +222,12 @@ mod tests {
         let repo = Repository {
             id: "core".into(),
             name: "core".into(),
-            servers: vec!["https://archlinux.org/$repo/os/$arch".into()],
+            servers: vec!["https://mirror.sigmaos.org/$repo/os/$sigmaos".into()],
             sig_level: SigLevel::Required,
             enabled: true,
         };
         m.add_repository(repo).unwrap();
-        let path = PathBuf::from("/tmp/test-arch-repo.json");
+        let path = PathBuf::from("/tmp/test-sigmaos-repo.json");
         m.save_to(&path).unwrap();
         let m2 = RepoAdd::load_from(&path).unwrap();
         assert_eq!(m2.repository_count(), 1);

@@ -1,4 +1,4 @@
-name = "SigmaOS-arch-repo-add"
-description = "Add Arch Linux repositories to pacman.conf"
+name = "SigmaOS-repo-conf"
+description = "Add SigmaOS repositories to pacman.conf"
 version = "0.1.0"
 license = "GPL-3.0-or-later"

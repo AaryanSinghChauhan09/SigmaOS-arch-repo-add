@@ -1,4 +1,4 @@
-# AGENTS.md — SigmaOS-arch-repo-add
+# AGENTS.md — SigmaOS-repo-conf
 
 Machine-readable rules for AI agents working in this repository.
 

@@ -3,7 +3,7 @@
 version = 4
 
 [[package]]
-name = "SigmaOS-arch-repo-add"
+name = "SigmaOS-repo-conf"
 version = "0.1.0"
 dependencies = [
  "serde",
