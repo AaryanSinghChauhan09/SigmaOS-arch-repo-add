@@ -112,6 +112,10 @@ impl RepoAdd {
     }
 
     pub fn state_path() -> PathBuf {
+        if let Ok(p) = std::env::var("SIGMAOS_REPO_CONF_FILE") {
+            return PathBuf::from(p);
+        }
+        // Legacy override name, kept for compatibility.
         if let Ok(p) = std::env::var("SIGMAOS_ARCH_REPO_FILE") {
             return PathBuf::from(p);
         }
